@@ -1,3 +1,10 @@
+import TravelRainbow.B
+import TravelRainbow.G
+import TravelRainbow.O
+import TravelRainbow.R
+import TravelRainbow.V
+import TravelRainbow.Y
+
 enum class TravelRainbow {
     R, O, Y, G, B, V;
 
@@ -17,11 +24,13 @@ enum class TravelRainbow {
 
 fun main() {
 
-    fun travel(program: List<Char>): Int {
+    fun parse(input: List<String>): List<TravelRainbow> =
+        input.first().map { TravelRainbow.from(it) }
+
+    fun travel(program: List<TravelRainbow>): Int {
         var distance = 0
-        var current = TravelRainbow.R
-        for (c in program) {
-            val next = TravelRainbow.from(c)
+        var current = R
+        for (next in program) {
             distance += current.distance(next)
             current = next
         }
@@ -29,18 +38,17 @@ fun main() {
     }
 
     fun part1(input: List<String>): Int =
-        travel(input.first().toList())
+        travel(parse(input))
 
     fun part2(input: List<String>): Int {
-        val order = "rvbgyo"
-        val sortedProgram = input.first().toList().sortedBy { order.indexOf(it) }
+        val order = listOf(R, V, B, G, Y, O)
+        val sortedProgram = parse(input)
+            .sortedBy { order.indexOf(it) }
         return travel(sortedProgram)
     }
 
     // Or read a large test input from the `src/Day02_test.txt` file:
     val testInput = readInput("Day02_test")
-    part1(testInput).println()
-    part2(testInput).println()
 
     part1(testInput).expect(33)
     part2(testInput).expect(33)
