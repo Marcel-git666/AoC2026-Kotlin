@@ -19,3 +19,16 @@ fun String.md5() = BigInteger(1, MessageDigest.getInstance("MD5").digest(toByteA
  * The cleaner shorthand for printing output.
  */
 fun Any?.println() = println(this)
+
+private const val GREEN = "\u001B[32m"
+private const val RED = "\u001B[31m"
+private const val RESET = "\u001B[0m"
+
+/**
+ * Prints OK (green) or FAIL (red) instead of throwing like `check`.
+ */
+fun Any?.expect(expected: Any?) =
+    println(
+        if (this == expected) "${GREEN}OK: $this$RESET"
+        else "${RED}FAIL: got $this, expected $expected$RESET"
+    )
