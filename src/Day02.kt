@@ -17,31 +17,27 @@ enum class TravelRainbow {
 
 fun main() {
 
-    fun part1(input: List<String>): Int {
+    fun travel(program: List<Char>): Int {
         var distance = 0
         var current = TravelRainbow.R
-        for (c in input.first()) {
+        for (c in program) {
             val next = TravelRainbow.from(c)
             distance += current.distance(next)
             current = next
         }
         return distance
     }
+
+    fun part1(input: List<String>): Int =
+        travel(input.first().toList())
 
     fun part2(input: List<String>): Int {
         val order = "rvbgyo"
-        val newList = input.first().toList().sortedBy { order.indexOf(it) }
-        var distance = 0
-        var current = TravelRainbow.R
-        for (c in newList) {
-            val next = TravelRainbow.from(c)
-            distance += current.distance(next)
-            current = next
-        }
-        return distance
+        val sortedProgram = input.first().toList().sortedBy { order.indexOf(it) }
+        return travel(sortedProgram)
     }
 
-    // Or read a large test input from the `src/Day01_test.txt` file:
+    // Or read a large test input from the `src/Day02_test.txt` file:
     val testInput = readInput("Day02_test")
     part1(testInput).println()
     part2(testInput).println()
