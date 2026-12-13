@@ -43,11 +43,15 @@ fun main() {
         else -> Button.Replace(s.take(1), s.drop(3))
     }
 
+    fun parse(input: List<String>): List<Button> {
+        val line = input.first().split(" ").map { it.removeSurrounding("[", "]") }
+        return line.map { parseButton(it) }
+    }
+
     fun part1(input: List<String>): Int {
         val numbers = mutableSetOf<Long>()
         numbers.add(0)
-        val line = input.first().split(" ").map { it.removeSurrounding("[", "]") }
-        val buttons = line.map { parseButton(it) }
+        val buttons = parse(input)
         println(buttons)
         val startingValue = 0L
         for (first in buttons) {
@@ -65,18 +69,32 @@ fun main() {
         return numbers.sum().toInt()
     }
 
+    fun recursivePress(value: Long, buttons: List<Button>, seen: MutableSet<Long>) {
+        for (button in buttons) {
+            val result = button.press(value)
+            if (result < 10000 && seen.add(result)) {
+                recursivePress(result, buttons, seen)
+            }
+        }
+    }
+
     fun part2(input: List<String>): Int {
-        return 0
+        val numbers = mutableSetOf<Long>()
+        numbers.add(0)
+        val buttons = parse(input)
+        println(buttons)
+        recursivePress(0, buttons, numbers)
+        return numbers.sum().toInt()
     }
 
     // Or read a large test input from the `src/Day05_test.txt` file:
     val testInput = readInput("Day05_test")
 
     part1(testInput).expect(4268)
-//    part2(testInput).expect(30)
+    part2(testInput).expect(35332647)
 
 //     Read the input from the `src/Day05.txt` file.
     val input = readInput("Day05")
     part1(input).println()
-//    part2(input).println()
+    part2(input).println()
 }
