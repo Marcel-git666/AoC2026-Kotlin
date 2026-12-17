@@ -38,10 +38,10 @@ fun main() {
         val graph = parse(input)
         val corners = graph.filter { it.value.size == 2 }.keys
         val distances = corners.map { bfs(graph, it) }
-        val middleDistance = distances[0].values.max()/2
-        val middles = distances.map { map -> map.filter { (node, dist) -> dist == middleDistance }.keys }
-        val result = middles.reduce { acc, set -> acc.intersect(set) }.single()
-        return result
+        val middleDistance = distances[0].values.max() / 2
+        val middles = distances.map { map -> map.filter { (_, dist) -> dist == middleDistance }.keys }
+
+        return middles.reduce { acc, set -> acc.intersect(set) }.single()
     }
 
     fun part2(input: List<String>): Int {
