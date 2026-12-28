@@ -32,3 +32,12 @@ fun Any?.expect(expected: Any?) =
         if (this == expected) "${GREEN}OK: $this$RESET"
         else "${RED}FAIL: got $this, expected $expected$RESET"
     )
+
+data class Coord(
+    val x: Int,
+    val y: Int,
+) {
+    operator fun plus(other: Coord) = Coord(x + other.x, y + other.y)
+    operator fun minus(other: Coord) = Coord(x - other.x, y - other.y)
+    operator fun div(n: Int) = Coord(x / n, y / n)
+}

@@ -44,21 +44,12 @@ fun main() {
         return middles.reduce { acc, set -> acc.intersect(set) }.single()
     }
 
-    data class Coord(
-        val x: Int,
-        val y: Int,
-    ) {
-        operator fun plus(other: Coord) = Coord(x + other.x, y + other.y)
-        operator fun minus(other: Coord) = Coord(x - other.x, y - other.y)
-    }
-
     fun getCoordinates(distances: List<Map<Int, Int>>): Map<Int, Coord> {
         val coords = mutableMapOf<Int, Coord>()
         val fromA = distances[0]
         // number of edges along one side (lights per side = side + 1)
         val side = fromA.values.max() / 2
         val idA = fromA.entries.first { it.value == 0 }.key
-        println("iD A: $idA")
         val fromB = distances.first { it.getValue(idA) == side }
         for ((node, dA) in fromA) {
             val dB = fromB.getValue(node)
@@ -87,12 +78,10 @@ fun main() {
             val placed3 = orient(coords.getValue(3)) + shift
 
             if (placed2 == Coord(29, 59) && placed3 == Coord(56, 35)) {
-                println("corect orientation is: $orient")
-                return orient(coords.getValue(2026)) + shift
+                return orient(coords.getValue(node)) + shift
             }
         }
-
-        return Coord(0,0)
+        error("No orientation fits")
     }
 
     fun part2(input: List<String>): Int {
